@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benjamín Pallitto - CV</title>
+  <style>
+    :root {
+      --primary: #1e1e2f;
+      --accent: #0077ff;
+      --bg: #f8f9fa;
+      --text: #333;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .btn {
+      background-color: var(--accent);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #005fd1;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Benjamín Pallitto</strong></div>
+    <div>
+      <button class="btn" id="btn-download" onclick="downloadPDF()">Descargar como PDF</button>
+      <button class="btn" onclick="toggleLanguage()">EN</button>
+    </div>
+  </header>
+
+  <main class="container" id="cv">
+    <h1 id="name">Benjamín Pallitto</h1>
+    <p id="contact">Bella Vista, Buenos Aires<br>Tel: 11 5181 3059<br>Correo: bepallitto@gmail.com</p>
+
+    <section>
+      <h2 id="title-perfil">Perfil</h2>
+      <p id="perfil"></p>
+    </section>
+
+    <section>
+      <h2 id="title-edu">Formación Académica</h2>
+      <ul id="edu"></ul>
+    </section>
+
+    <section>
+      <h2 id="title-exp">Experiencia Laboral</h2>
+      <ul id="exp"></ul>
+    </section>
+
+    <section>
+      <h2 id="title-lang">Idiomas</h2>
+      <ul id="lang"></ul>
+    </section>
+
+    <section>
+      <h2 id="title-skill">Habilidades Técnicas</h2>
+      <ul id="skills"></ul>
+    </section>
+
+    <section>
+      <h2 id="title-cert">Certificaciones</h2>
+      <ul id="certs"></ul>
+    </section>
+  </main>
+
+  <script>
+    const content = {
+      es: {
+        name: "Benjamín Pallitto",
+        contact: "Bella Vista, Buenos Aires<br>Tel: 11 5181 3059<br>Correo: bepallitto@gmail.com",
+        perfil: "Soy estudiante de Ingeniería Electromecánica e Industrial. Me interesa mucho poner en práctica mis conocimientos en programación, automatización industrial, impresión 3D (FDM) y diseño 3D (CAD). Me defino como una persona proactiva, capaz de adaptarse con facilidad a entornos cambiantes y de crear proyectos individuales relacionados con el diseño mecánico. Busco oportunidades que me den la posibilidad de continuar formándome y desarrollándome en el ámbito profesional en campos como mantenimiento, diseño, producción o automatización.",
+        edu: [
+          "UADE – Universidad Argentina de la Empresa<br>2021 – Actualidad<br>Doble titulación en Ingeniería Industrial y Electromecánica.",
+          "Colegio Santa Ethnea<br>2015 – 2020<br>Bachiller en Ciencias Económicas."
+        ],
+        exp: [
+          "Empleado de comercio  (comercio familiar)<br>2019 – 2023<br>Atención al cliente, reposición de productos y tareas generales en local comercial.",
+          "Niñero: Cuidados y acompañamiento de niños en etapa escolar.",
+          "Lava autos: Lavado de autos a domicilio."
+        ],
+        lang: ["Español (nativo)","Inglés: nivel intermedio."],
+        skills: [
+          "Diseño 3D: SolidWorks, Autodesk Fusion 360.",
+          "Programación: Python (nivel intermedio).",
+          "Office: Word, Excel, PowerPoint (manejo avanzado).",
+          "Automatización industrial: conocimientos iniciales.",
+          "Programación de PLC: conocimientos básicos."
+        ],
+        certs: [
+          "Certificado de nivel inicial en Automatización Industrial.",
+          "Certificado SolidWorks Associate (CSWA)."
+        ],
+        sectionTitles: {
+          perfil: "Perfil",
+          edu: "Formación Académica",
+          exp: "Experiencia Laboral",
+          lang: "Idiomas",
+          skills: "Habilidades Técnicas",
+          certs: "Certificaciones"
+        },
+        downloadLabel: "Descargar como PDF",
+        certLinkLabel: "Ver certificado"
+      },
+      en: {
+        name: "Benjamin Pallitto",
+        contact: "Bella Vista, Buenos Aires, Argentina<br>Phone: +54 11 5181 3059<br>Email: bepallitto@gmail.com",
+        perfil: "I study industrial and electromechanical engineering. My goal is to apply my knowledge of CAD, 3D printing (FDM), programming, and industrial automation. I stand out because I'm proactive, adaptable, and ready to pick up new skills. I'm searching for opportunities to expand my knowledge and develop professionally in areas such as automation, maintenance, production, and design.",
+        edu: [
+          "UADE – Universidad Argentina de la Empresa<br>2021 – Present<br>Double Degree in Industrial and Electromechanical Engineering.",
+          "Santa Ethnea School<br>2015 – 2020<br>High School Diploma in Economic Sciences."
+        ],
+        exp: [
+          "Retail Assistant (family business)<br>2019 – 2023<br>Customer service, product restocking, and general store tasks.",
+          "Childcare Provider: Supervision and care of school-aged children.",
+          "Car Washer: Home service car washing."
+        ],
+        lang: ["Spanish (native)","English: Intermediate level."],
+        skills: [
+          "3D Design: SolidWorks, Autodesk Fusion 360.",
+          "Programming: Python (intermediate level).",
+          "Office Suite: Word, Excel, PowerPoint (advanced).",
+          "Industrial Automation: basic knowledge.",
+          "PLC Programming: basic knowledge."
+        ],
+        certs: [
+          "Introductory Certificate in Industrial Automation.",
+          "SolidWorks Associate Certification (CSWA)."
+        ],
+        sectionTitles: {
+          perfil: "Profile",
+          edu: "Education",
+          exp: "Work Experience",
+          lang: "Languages",
+          skills: "Technical Skills",
+          certs: "Certifications"
+        },
+        downloadLabel: "Download as PDF",
+        certLinkLabel: "View certificate"
+      }
+    };
+
+    let isSpanish = true;
+
+    function renderContent() {
+      const lang = isSpanish ? 'es' : 'en';
+      const data = content[lang];
+
+      document.getElementById('name').textContent = data.name;
+      document.getElementById('contact').innerHTML = data.contact;
+      document.getElementById('perfil').textContent = data.perfil;
+      document.getElementById('edu').innerHTML = data.edu.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('exp').innerHTML = data.exp.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('lang').innerHTML = data.lang.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('skills').innerHTML = data.skills.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('certs').innerHTML = data.certs.map((item, i) => {
+        let url = i === 0
+          ? 'Certificado%20Iniciaci%C3%B3n%20a%20la%20Automatizaci%C3%B3n%20Industrial.pdf'
+          : 'Certificate_C-AH72YKG3J5.pdf';
+        return `<li>${item} <a href="${url}" target="_blank">${data.certLinkLabel}</a></li>`;
+      }).join('');
+
+      document.getElementById('title-perfil').textContent = data.sectionTitles.perfil;
+      document.getElementById('title-edu').textContent = data.sectionTitles.edu;
+      document.getElementById('title-exp').textContent = data.sectionTitles.exp;
+      document.getElementById('title-lang').textContent = data.sectionTitles.lang;
+      document.getElementById('title-skill').textContent = data.sectionTitles.skills;
+      document.getElementById('title-cert').textContent = data.sectionTitles.certs;
+
+      document.getElementById('btn-download').textContent = data.downloadLabel;
+    }
+
+    function toggleLanguage() {
+      isSpanish = !isSpanish;
+      document.querySelector('button.btn:last-of-type').textContent = isSpanish ? 'EN' : 'ES';
+      renderContent();
+    }
+
+    function downloadPDF() {
+      const file = isSpanish ? 'CV_Benjamin_Pallitto_ESP.pdf' : 'CV_Benjamin_Pallitto_ENG.pdf';
+      const link = document.createElement('a');
+      link.href = file;
+      link.download = file;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.onload = renderContent;
+  </script>
+</body>
+</html>
